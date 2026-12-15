@@ -1,3 +1,83 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ===== Tema Grimório ===== */
+:root {
+    --grimoire-cover: #14110f;
+    --grimoire-cover-2: #2a1d17;
+    --grimoire-paper: #efe2c2;
+    --grimoire-paper-dark: #d9c599;
+    --grimoire-ink: #2b1d12;
+    --grimoire-accent: #8c1c13;
+    --grimoire-gold: #c9a227;
+    --grimoire-font-title: 'Cinzel', serif;
+    --grimoire-font-body: 'IM Fell English', serif;
+}
+
+body {
+    background: radial-gradient(circle at top, var(--grimoire-cover-2), var(--grimoire-cover) 70%) fixed;
+    font-family: var(--grimoire-font-body);
+    color: var(--grimoire-ink);
+}
+
+/* Reaproveita as classes do Breeze para pintar o app inteiro */
+body .bg-gray-100 { background: transparent; }
+body .bg-white { background-color: var(--grimoire-paper); }
+body .text-gray-900,
+body .text-gray-800,
+body .text-gray-700,
+body .text-gray-600 { color: var(--grimoire-ink); }
+body .text-gray-500 { color: #6b5638; }
+body .bg-gray-800 { background-color: var(--grimoire-accent); }
+body .hover\:bg-gray-700:hover { background-color: #6e150f; }
+body input[type='text'],
+body input[type='email'],
+body input[type='password'],
+body textarea {
+    background-color: #f8f0da;
+    border-color: var(--grimoire-paper-dark);
+    color: var(--grimoire-ink);
+}
+
+h1, h2, h3 {
+    font-family: var(--grimoire-font-title);
+    letter-spacing: 0.05em;
+}
+
+/* Componentes do grimório */
+.grimoire-clover { color: var(--grimoire-gold); }
+
+.grimoire-title {
+    font-family: var(--grimoire-font-title);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--grimoire-ink);
+}
+
+.grimoire-book {
+    background: var(--grimoire-paper);
+    border: 3px double var(--grimoire-gold);
+    border-radius: 0.5rem;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+    padding: 1.5rem;
+}
+
+.grimoire-page-title {
+    text-align: center;
+    font-size: 1.3rem;
+    color: var(--grimoire-accent);
+    margin-bottom: 1rem;
+}
+
+.spell-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0.25rem;
+    border-bottom: 1px dashed rgba(43, 29, 18, 0.35);
+    font-size: 1.1rem;
+}
+.spell-row:last-child { border-bottom: 0; }
+.spell-done { text-decoration: line-through; opacity: 0.55; }
